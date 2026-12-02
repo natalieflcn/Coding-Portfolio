@@ -28,7 +28,7 @@ const skills = [
     category: "Back-end Runtimes and Frameworks",
     items: [
       { name: "Node.js", level: 2 },
-      { name: "Mongoose", level: 1 },
+      { name: "Mongoose ODM", level: 1 },
     ],
   },
   {
@@ -45,6 +45,9 @@ const skills = [
       { name: "Netlify", level: 2 },
       { name: "Render", level: 1 },
       { name: "Vite", level: 2 },
+      { name: "Parcel", level: 1 },
+      { name: "Babel", level: 1 },
+      { name: "Webpack", level: 1 },
     ],
   },
   {

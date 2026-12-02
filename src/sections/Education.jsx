@@ -1,4 +1,7 @@
+import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import Panel from "../components/layout/Panel";
+import { useSombraMode } from "../contexts/SombraModeContext";
+import { useState } from "react";
 
 const certificates = [
   {
@@ -27,10 +30,19 @@ const courses = [
   "Programming Methods I",
   "Programming Methods II",
   "Data Structures & Algorithms",
+  "Introduction to Networks",
   "Database Systems",
   "Software Engineering",
-  "Introduction to Networks",
+  "Topics in Computer Science",
+  "Operating Systems",
+  "Computer Organization",
   "Discrete Mathematics",
+  "Probability & Statistics",
+  "Trigonometry",
+  "Calculus I",
+  "Calculus II",
+  "Vector Calculus",
+  "Elements of Linear Algebra",
 ];
 
 const Certificate = function ({ item }) {
@@ -56,6 +68,13 @@ const Certificate = function ({ item }) {
 };
 
 function Education() {
+  const [isCoursesOpen, setIsCoursesOpen] = useState(false);
+  const { sombraMode } = useSombraMode();
+
+  const handleToggleCourses = function () {
+    setIsCoursesOpen((prev) => !prev);
+  };
+  console.log(isCoursesOpen);
   return (
     <Panel title="Education" id="education">
       <div className="flex flex-col text-start py-1   mb-3 xs:pb-0 gap-2 xs:gap-4">
@@ -79,16 +98,42 @@ function Education() {
             Lehman CUNY College | Bronx, New York
           </p>
 
-          <div className="flex flex-wrap gap-2 mt-1.5 gap-y-1.5 leading-relaxed">
-            {courses.map((course, i) => (
-              <span
-                className="font-mono text-red-200 text-[0.5rem] xs:text-[0.6rem] xl:text-[0.7rem] border-red-100 border py-0.5 px-1.5 rounded-lg"
-                key={i}
-              >
-                {course}
-              </span>
-            ))}
-          </div>
+          <p
+            className=" font-semibold  text-[0.6rem] leading-snug xs:text-xs xl:text-sm   hover:cursor-pointer flex items-center gap-1.5  mt-2 border-t border-red-200 pt-2"
+            onClick={handleToggleCourses}
+          >
+            View Courses Taken
+            {isCoursesOpen ? (
+              <FaChevronUp
+                size={15}
+                fill={
+                  sombraMode ? "var(--color-blue-0)" : "var(--color-red-200)"
+                }
+                className="hover:cursor-pointer"
+              />
+            ) : (
+              <FaChevronDown
+                size={15}
+                fill={
+                  sombraMode ? "var(--color-blue-0)" : "var(--color-red-200)"
+                }
+                className="hover:cursor-pointer"
+              />
+            )}
+          </p>
+
+          {isCoursesOpen && (
+            <div className="flex flex-wrap gap-2 mt-1.5 gap-y-1.5 leading-relaxed">
+              {courses.map((course, i) => (
+                <span
+                  className={`font-mono font-semibold ${i < 9 ? "text-red-200" : sombraMode ? "text-light-100" : "text-dark-100"} text-[0.5rem] xs:text-[0.6rem] xl:text-[0.7rem] ${i < 9 ? "border-red-100 " : sombraMode ? "border-light-100" : "border-dark-100 "} border py-0.5 px-1.5 rounded-lg`}
+                  key={i}
+                >
+                  {course}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
         <div className="flex flex-col px-3 gap-1">
           <h3 className="font-heading text-blue-100 text-sm xs:text-base xl:text-lg">

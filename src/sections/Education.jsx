@@ -2,6 +2,7 @@ import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import Panel from "../components/layout/Panel";
 import { useSombraMode } from "../contexts/SombraModeContext";
 import { useState } from "react";
+import Label from "../components/decorative/Label";
 
 const certificates = [
   {
@@ -55,12 +56,7 @@ const Certificate = function ({ item }) {
       <p className="text-[0.5rem] xs:text-[0.6rem] xl:text-[0.7rem]">{`Issued ${item.date}`}</p>
       <div className="flex  xs:gap-y-2 gap-2 mt-1 flex-wrap">
         {item.skills.map((skill, i) => (
-          <span
-            className="font-mono text-red-200 text-[0.5rem] xs:text-[0.6rem] xl:text-[0.7rem] border-red-100 border px-1.5 py-0.5 rounded-lg content-center"
-            key={i}
-          >
-            {skill}
-          </span>
+          <Label key={i}>{skill}</Label>
         ))}
       </div>
     </div>

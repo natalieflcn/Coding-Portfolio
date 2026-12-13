@@ -12,9 +12,11 @@ const skills = [
     category: "Languages",
     items: [
       { name: "JavaScript", level: 3 },
-      { name: "Java", level: 1 },
+      { name: "TypeScript", level: 1 },
       { name: "HTML", level: 3 },
       { name: "CSS", level: 3 },
+      { name: "SQL", level: 1 },
+      { name: "Java", level: 1 },
     ],
   },
   {
@@ -35,6 +37,8 @@ const skills = [
     category: "Databases",
     items: [
       { name: "MongoDB", level: 2 },
+      { name: "PostgreSQL", level: 1 },
+      { name: "Neon", level: 1 },
       { name: "MySQL", level: 1 },
     ],
   },
@@ -43,6 +47,7 @@ const skills = [
     items: [
       { name: "Namecheap", level: 2 },
       { name: "Netlify", level: 2 },
+      { name: "Vercel", level: 1 },
       { name: "Render", level: 1 },
       { name: "Vite", level: 2 },
       { name: "Parcel", level: 1 },
@@ -55,7 +60,7 @@ const skills = [
     items: [
       { name: "React Router", level: 2 },
       { name: "React Hook Form", level: 2 },
-      { name: "React Query", level: 2 },
+      { name: "React Query", level: 1 },
       { name: "Google Maps", level: 2 },
       { name: "Geocoding", level: 1 },
       { name: "PokéAPI", level: 1 },
@@ -68,6 +73,7 @@ const skills = [
     items: [
       { name: "VS Code", level: 3 },
       { name: "GitHub", level: 2 },
+      { name: "Claude Code", level: 2 },
       { name: "Postman", level: 2 },
       { name: "Webpack", level: 1 },
       { name: "Babel", level: 1 },

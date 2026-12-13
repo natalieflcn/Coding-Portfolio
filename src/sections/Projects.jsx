@@ -1,30 +1,40 @@
 import Panel from "../components/layout/Panel";
 import pokedex from "../assets/videos/natys-pokedex.mp4";
 import diapr from "../assets/videos/diapr.mp4";
+import handbook from "../assets/videos/handbook.mp4";
+import Label from "../components/decorative/Label";
 
 const projects = [
   {
-    video: pokedex,
-    title: "Naty's Pokédex",
-    techStack: ["HTML", "CSS", "JavaScript"],
+    video: handbook,
+    title: "SWE Handbook",
+    techStack: ["Claude Code", "React", "TypeScript", "Express", "PostgreSQL"],
     description:
-      "Naty's Pokédex is a responsive vanilla JavaScript SPA that mimics the functionality of a classic Pokédex. It performs a live search against 1000+ Pokémon from PokéAPI and lets users track where they've caught each Pokémon on an interactive map - allowing users to explore, catch, and manage their favorite Pokémon in an engaging way.",
-    link: "https://natys-pokedex.netlify.app/",
+      "SWE Handbook is a full-stack interview-prep app designed to help software engineers study smarter and walk into technical interviews with confidence. Users can work through more than 1,800 interview flashcards with a Leitner spaced-repetition study mode, take timed self-assessments, and monitor their performance to highlight their weak areas.",
+    link: "https://swe-handbook.vercel.app/",
   },
   {
     video: diapr,
     title: "Debí ir a Puerto Rico",
-    techStack: ["React", "Node.js", "Express", "MongoDB"],
+    techStack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Cloudinary"],
     description:
-      "Drawing inspiration from Bad Bunny's latest album (dtmf), Debí ir a Puerto Rico is a gamified tourism app designed to connect people to the best parts of Puerto Rico. With 35 explorations and 190 locations, explorers are given a fresh way to experience the island, while Ambassadors can continue curating personalized explorations to promote local businesses and their favorite spots on the island.",
+      "Drawing inspiration from Bad Bunny's latest album (dtmf), Debí ir a Puerto Rico is a tourism app designed to connect people to the best parts of Puerto Rico. With 35 explorations and 190 locations, explorers are given a fresh way to experience the island, while Ambassadors can continue curating personalized explorations to highlight their favorite spots on the island.",
     link: "https://diapr.org/",
+  },
+  {
+    video: pokedex,
+    title: "Naty's Pokédex",
+    techStack: ["HTML", "CSS", "JavaScript", "Google Maps API", "LocalStorage"],
+    description:
+      "Naty's Pokédex is a responsive vanilla JavaScript SPA that mimics the functionality of a classic Pokédex. It performs a live search against 1000+ Pokémon from PokéAPI and lets users track where they've caught each Pokémon on an interactive map - allowing users to explore, catch, and manage their favorite Pokémon in an engaging way.",
+    link: "https://natys-pokedex.netlify.app/",
   },
 ];
 const Project = function ({ project }) {
   return (
     <div className="flex w-full text-start p-2 pt-3">
-      <div className="flex flex-col gap-2 lg:flex-row lg:gap-5">
-        <a href={project.link} className="lg:w-[50%]  w-full shrink-0">
+      <div className="flex flex-col gap-2 xl:flex-row lg:gap-5">
+        <a href={project.link} className="xl:w-[40%]  w-full shrink-0">
           <video
             autoPlay
             loop
@@ -40,16 +50,11 @@ const Project = function ({ project }) {
               {project.title}
             </h3>
           </a>
-          <div className="flex flex-wrap lg:justify-start gap-1 sm:gap-3 lg:text-start">
+          <div className="flex flex-wrap lg:justify-start gap-1 sm:gap-2 lg:text-start">
             {project.techStack.map((language, i) => (
-              <span key={i} className="flex   gap-2 xs:gap-3">
-                <strong className="font-mono text-red-200 text-[0.5rem] md:text-xs xl:text-sm">
-                  {language}
-                </strong>
-                <strong>
-                  {i !== project.techStack.length - 1 && <span>|</span>}{" "}
-                </strong>
-              </span>
+              <Label key={i} className=" ">
+                {language}
+              </Label>
             ))}
           </div>
           <p className="text-[0.7rem] leading-snug md:text-xs xl:text-sm">

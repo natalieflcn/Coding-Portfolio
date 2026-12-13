@@ -55,8 +55,8 @@ function About() {
           open to freelance web projects. Let's connect!
         </p>
         <p>
-          Outside of code, I make art, play pool (badly), and reminisce about
-          Overwatch.{" "}
+          Outside of code, I love to learn new things, make art, play pool
+          (badly), and reminisce about Overwatch.{" "}
           <span className="italic">
             Sombra Mode was inspired by Sombra's character design - check it
             out!

@@ -33,14 +33,17 @@ const projects = [
 const Project = function ({ project }) {
   return (
     <div className="flex w-full text-start p-2 pt-3">
-      <div className="flex flex-col gap-2 xl:flex-row lg:gap-5">
-        <a href={project.link} className="xl:w-[40%]  w-full shrink-0">
+      <div className="flex flex-col gap-2 xl:flex-row xl:gap-5">
+        <a
+          href={project.link}
+          className="xl:w-[40%]  w-full xl:self-center shrink-0"
+        >
           <video
             autoPlay
             loop
             muted
             src={project.video}
-            className="border-2 border-blue-0 w-full"
+            className="border-2 border-blue-0  w-full"
           />
         </a>
 
